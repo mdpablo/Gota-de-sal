@@ -1,0 +1,118 @@
+.footer {
+  background: var(--espresso);
+  color: var(--parchment);
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  padding-bottom: 2rem;
+  border-top: 2px solid var(--bronze);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(250, 248, 244, 0.14);
+}
+
+.footer__brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer__title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--parchment);
+}
+
+.footer__sub {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #dfbe91;
+  margin-top: 3px;
+}
+
+.footer__tagline {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #dfbe91;
+}
+
+.footer__desc {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 0.9rem;
+  color: rgba(250, 248, 244, 0.78);
+}
+
+.footer__heading {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #dfbe91;
+}
+
+.footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer__links a {
+  font-size: 0.94rem;
+  color: rgba(250, 248, 244, 0.86);
+  transition: color 0.2s ease;
+}
+
+.footer__links a:hover {
+  color: #dfbe91;
+}
+
+.footer__contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.footer__bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: rgba(250, 248, 244, 0.66);
+}
+
+.footer__bottom p {
+  margin: 0;
+}
+
+.footer__recipient {
+  color: rgba(223, 190, 145, 0.82);
+}
+
+@media (min-width: 760px) {
+  .footer__grid {
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

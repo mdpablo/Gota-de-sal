@@ -1,0 +1,217 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: rgba(250, 248, 244, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(140, 106, 67, 0.14);
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.navbar--scrolled {
+  background: rgba(250, 248, 244, 0.94);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 8px 26px -18px rgba(61, 43, 31, 0.28);
+}
+
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.navbar__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.navbar__brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--espresso);
+}
+
+.navbar__brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-top: 2px;
+}
+
+.navbar__desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar__link {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+  padding: 0.4rem 0;
+  transition: color 0.2s ease;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--ease-luxury);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--espresso);
+}
+
+.navbar__link--active::after,
+.navbar__link:hover::after {
+  transform: scaleX(1);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.navbar__lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 40px;
+  padding: 0 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar__lang-btn:hover {
+  border-color: var(--bronze);
+  background: var(--sand);
+}
+
+.navbar__lang-btn .is-active {
+  color: var(--espresso);
+}
+
+.navbar__lang-sep {
+  opacity: 0.45;
+}
+
+.navbar__cta {
+  display: none;
+  min-height: 40px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.75rem;
+}
+
+.navbar__menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--espresso);
+}
+
+.navbar__drawer {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  background: rgba(250, 248, 244, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.28s var(--ease-luxury);
+}
+
+.navbar__drawer--open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.navbar__drawer-inner {
+  display: flex;
+  flex-direction: column;
+  padding-block: 1.25rem 1.75rem;
+  gap: 0.35rem;
+}
+
+.navbar__drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0.5rem;
+  border-bottom: 1px solid rgba(140, 106, 67, 0.14);
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--espresso);
+}
+
+.navbar__drawer-link--active {
+  color: var(--bronze);
+}
+
+.navbar__drawer-tagline {
+  margin-top: 1.1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  color: var(--bronze);
+  text-align: center;
+}
+
+@media (min-width: 820px) {
+  .navbar__desktop-nav {
+    display: flex;
+  }
+
+  .navbar__cta {
+    display: inline-flex;
+  }
+
+  .navbar__menu-toggle,
+  .navbar__drawer {
+    display: none;
+  }
+}
