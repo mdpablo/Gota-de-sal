@@ -198,6 +198,45 @@
   color: var(--success);
 }
 
+.booking__confirm-icon--warn {
+  background: #f9efe1;
+  color: var(--bronze-dark);
+}
+
+.booking__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(166, 52, 41, 0.35);
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 0.88rem;
+}
+
+.booking__alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.booking__alert p {
+  margin: 0.25rem 0 0.45rem;
+  color: var(--espresso-soft);
+}
+
+.booking__alert-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.booking__alert-links a {
+  color: var(--espresso);
+  text-decoration: underline;
+}
+
 .booking__confirm-title {
   margin: 0;
   font-family: var(--font-serif);

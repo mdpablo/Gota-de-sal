@@ -29,6 +29,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<ContactResult | null>(null);
+  const [submitError, setSubmitError] = useState<ContactResult | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,6 +42,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
     }
 
     setSending(true);
+    setSubmitError(null);
     const res = await submitContactMessage({
       name: name.trim(),
       email: email.trim(),
@@ -49,11 +51,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
       message: message.trim(),
     });
     setSending(false);
+    if (res.status === 'failed') {
+      setSubmitError(res);
+      return;
+    }
     setResult(res);
   };
 
   const resetForm = () => {
     setResult(null);
+    setSubmitError(null);
     setName('');
     setEmail('');
     setPhone('');
@@ -169,6 +176,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
               </div>
             ) : (
               <form ref={formRef} className="contact__form" onSubmit={handleSubmit} noValidate>
+                {submitError && (
+                  <div className="booking__alert" role="alert">
+                    <AlertCircle size={18} aria-hidden="true" />
+                    <div>
+                      <strong>
+                        {lang === 'es'
+                          ? 'No pudimos enviar tu mensaje en este momento.'
+                          : 'We could not send your message right now.'}
+                      </strong>
+                      <p>
+                        {lang === 'es'
+                          ? 'Inténtalo de nuevo o envíalo directamente desde tu app de correo:'
+                          : 'Please try again or send it directly from your email app:'}
+                      </p>
+                      <div className="booking__alert-links">
+                        <a href={submitError.mailtoUrl}>
+                          {lang === 'es' ? 'Abrir en tu app de correo' : 'Open in Email App'}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
                 <div className="contact__form-head">
                   <h3>{lang === 'es' ? 'Envía un correo directo' : 'Send a Direct Email'}</h3>
                   <p>
