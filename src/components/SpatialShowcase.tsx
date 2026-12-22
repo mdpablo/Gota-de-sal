@@ -9,6 +9,33 @@ interface SpatialShowcaseProps {
   onSelectService: (serviceId: string) => void;
 }
 
+type DragAxis = 'none' | 'pending' | 'horizontal' | 'vertical';
+
+interface GestureState {
+  active: boolean;
+  source: 'touch' | 'pointer' | null;
+  id: number | null;
+  startX: number;
+  startY: number;
+  startTime: number;
+  lastX: number;
+  axis: DragAxis;
+}
+
+const INITIAL_GESTURE: GestureState = {
+  active: false,
+  source: null,
+  id: null,
+  startX: 0,
+  startY: 0,
+  startTime: 0,
+  lastX: 0,
+  axis: 'none',
+};
+
+const AXIS_LOCK_SLOP = 8;
+const SWIPE_VELOCITY_THRESHOLD = 0.35; // px per ms
+
 export const SpatialShowcase: React.FC<SpatialShowcaseProps> = ({ lang, onSelectService }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLowPower, setIsLowPower] = useState(false);
@@ -17,8 +44,10 @@ export const SpatialShowcase: React.FC<SpatialShowcaseProps> = ({ lang, onSelect
   const [isDragging, setIsDragging] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
-  const pointerStartX = useRef<number | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const gestureRef = useRef<GestureState>({ ...INITIAL_GESTURE });
+  const dragOffsetRef = useRef(0);
+  const lastDragEndRef = useRef(0);
   const total = SPATIAL_SCENES.length;
 
   useEffect(() => {
@@ -46,17 +75,186 @@ export const SpatialShowcase: React.FC<SpatialShowcaseProps> = ({ lang, onSelect
     return () => window.clearInterval(timer);
   }, [autoOrbit, isLowPower, isDragging, goNext]);
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('button, a')) return;
-    pointerStartX.current = e.clientX;
-    setIsDragging(true);
+  const resetGesture = useCallback(() => {
+    gestureRef.current = { ...INITIAL_GESTURE };
+    dragOffsetRef.current = 0;
+    setIsDragging(false);
     setDragOffset(0);
-    e.currentTarget.setPointerCapture(e.pointerId);
+  }, []);
+
+  const finishGesture = useCallback(
+    (canceled = false) => {
+      const g = gestureRef.current;
+      if (!g.active) return;
+
+      const wasHorizontal = g.axis === 'horizontal';
+      const dx = dragOffsetRef.current;
+      const elapsed = Math.max(1, performance.now() - g.startTime);
+      const velocity = Math.abs(dx) / elapsed;
+      const stageWidth = stageRef.current?.clientWidth || 320;
+      const distanceThreshold = Math.min(50, Math.max(32, stageWidth * 0.14));
+
+      if (wasHorizontal) {
+        lastDragEndRef.current = performance.now();
+        if (!canceled && (Math.abs(dx) >= distanceThreshold || (Math.abs(dx) >= 20 && velocity >= SWIPE_VELOCITY_THRESHOLD))) {
+          if (dx < 0) {
+            goNext();
+          } else {
+            goPrev();
+          }
+        }
+      }
+
+      resetGesture();
+    },
+    [goNext, goPrev, resetGesture]
+  );
+
+  // Native touch listeners for reliable iOS Safari / iPadOS / Android horizontal sliding
+  // while preserving native vertical scrolling via `touch-action: pan-y`.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || isLowPower) return;
+
+    const findTouch = (list: TouchList, id: number | null): Touch | null => {
+      if (id === null) return null;
+      for (let i = 0; i < list.length; i += 1) {
+        if (list[i].identifier === id) return list[i];
+      }
+      return null;
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      if ((e.target as HTMLElement | null)?.closest('button, a')) return;
+
+      const touch = e.touches[0];
+      gestureRef.current = {
+        active: true,
+        source: 'touch',
+        id: touch.identifier,
+        startX: touch.clientX,
+        startY: touch.clientY,
+        startTime: performance.now(),
+        lastX: touch.clientX,
+        axis: 'pending',
+      };
+      dragOffsetRef.current = 0;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const g = gestureRef.current;
+      if (!g.active || g.source !== 'touch') return;
+
+      const touch = findTouch(e.touches, g.id);
+      if (!touch) return;
+
+      const dx = touch.clientX - g.startX;
+      const dy = touch.clientY - g.startY;
+      g.lastX = touch.clientX;
+
+      if (g.axis === 'pending') {
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+        if (absX < AXIS_LOCK_SLOP && absY < AXIS_LOCK_SLOP) return;
+
+        if (absY > absX * 1.1) {
+          g.axis = 'vertical';
+          return;
+        }
+        g.axis = 'horizontal';
+        setIsDragging(true);
+      }
+
+      if (g.axis === 'horizontal') {
+        if (e.cancelable) {
+          e.preventDefault();
+        }
+        const maxDrag = (stage.clientWidth || 320) * 0.85;
+        const clamped = Math.max(-maxDrag, Math.min(maxDrag, dx));
+        dragOffsetRef.current = clamped;
+        setDragOffset(clamped);
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      const g = gestureRef.current;
+      if (!g.active || g.source !== 'touch') return;
+      if (findTouch(e.touches, g.id)) return; // Primary finger still down
+      finishGesture(false);
+    };
+
+    const onTouchCancel = () => {
+      const g = gestureRef.current;
+      if (!g.active || g.source !== 'touch') return;
+      finishGesture(true);
+    };
+
+    stage.addEventListener('touchstart', onTouchStart, { passive: true });
+    stage.addEventListener('touchmove', onTouchMove, { passive: false });
+    stage.addEventListener('touchend', onTouchEnd, { passive: true });
+    stage.addEventListener('touchcancel', onTouchCancel, { passive: true });
+
+    return () => {
+      stage.removeEventListener('touchstart', onTouchStart);
+      stage.removeEventListener('touchmove', onTouchMove);
+      stage.removeEventListener('touchend', onTouchEnd);
+      stage.removeEventListener('touchcancel', onTouchCancel);
+    };
+  }, [isLowPower, finishGesture]);
+
+  // Pointer handlers for desktop mouse & stylus (touch is handled natively above)
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if ((e.target as HTMLElement).closest('button, a')) return;
+
+    gestureRef.current = {
+      active: true,
+      source: 'pointer',
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startTime: performance.now(),
+      lastX: e.clientX,
+      axis: 'pending',
+    };
+    dragOffsetRef.current = 0;
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isDragging && pointerStartX.current !== null) {
-      setDragOffset(e.clientX - pointerStartX.current);
+    if (e.pointerType === 'touch') return;
+
+    const g = gestureRef.current;
+    if (g.active && g.source === 'pointer' && g.id === e.pointerId) {
+      const dx = e.clientX - g.startX;
+      const dy = e.clientY - g.startY;
+      g.lastX = e.clientX;
+
+      if (g.axis === 'pending') {
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+        if (absX < AXIS_LOCK_SLOP && absY < AXIS_LOCK_SLOP) return;
+
+        if (absY > absX * 1.15) {
+          g.axis = 'vertical';
+          return;
+        }
+        g.axis = 'horizontal';
+        setIsDragging(true);
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore if capture is unsupported
+        }
+      }
+
+      if (g.axis === 'horizontal') {
+        const maxDrag = (stageRef.current?.clientWidth || 360) * 0.85;
+        const clamped = Math.max(-maxDrag, Math.min(maxDrag, dx));
+        dragOffsetRef.current = clamped;
+        setDragOffset(clamped);
+      }
       return;
     }
 
@@ -67,21 +265,27 @@ export const SpatialShowcase: React.FC<SpatialShowcaseProps> = ({ lang, onSelect
     setTilt({ rx: -ny * 7, ry: nx * 9 });
   };
 
-  const handlePointerUp = () => {
-    if (!isDragging) return;
-    if (dragOffset < -46) {
-      goNext();
-    } else if (dragOffset > 46) {
-      goPrev();
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const g = gestureRef.current;
+    if (!g.active || g.source !== 'pointer' || g.id !== e.pointerId) return;
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
     }
-    pointerStartX.current = null;
-    setIsDragging(false);
-    setDragOffset(0);
+    finishGesture(false);
   };
 
-  const handlePointerLeave = () => {
-    if (isDragging) {
-      handlePointerUp();
+  const handlePointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const g = gestureRef.current;
+    if (!g.active || g.source !== 'pointer' || g.id !== e.pointerId) return;
+    finishGesture(true);
+  };
+
+  const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    if (gestureRef.current.active && gestureRef.current.source === 'pointer') {
+      finishGesture(false);
     }
     setTilt({ rx: 0, ry: 0 });
   };
@@ -253,7 +457,7 @@ export const SpatialShowcase: React.FC<SpatialShowcaseProps> = ({ lang, onSelect
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
+              onPointerCancel={handlePointerCancel}
               onPointerLeave={handlePointerLeave}
             >
               <div
@@ -286,7 +490,8 @@ export const SpatialShowcase: React.FC<SpatialShowcaseProps> = ({ lang, onSelect
                         zIndex,
                       }}
                       onClick={() => {
-                        if (!isActive && Math.abs(dragOffset) < 10) {
+                        if (performance.now() - lastDragEndRef.current < 260) return;
+                        if (!isActive) {
                           setActiveIndex(index);
                         }
                       }}
