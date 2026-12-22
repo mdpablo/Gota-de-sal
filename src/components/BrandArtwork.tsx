@@ -6,56 +6,92 @@ interface LogoProps {
   variant?: 'white-medallion' | 'white' | 'bronze' | 'espresso';
 }
 
+const LOGO_SRC = '/images/gota-de-sal-logo.png';
+
 /**
- * Recreates the white spiral droplet logo from Gota de Sal brand references:
- * an organic teardrop silhouette enclosing a golden-ratio wave spiral.
+ * Renders the Gota de Sal brand logo image across branding placements
+ * while preserving the existing medallion/transparent container styles.
  */
 export const SpiralDropletLogo: React.FC<LogoProps> = ({
   className = '',
   size = 44,
   variant = 'white-medallion',
 }) => {
-  const strokeColor =
-    variant === 'white-medallion' || variant === 'white'
-      ? '#FAF8F4'
-      : variant === 'bronze'
-        ? '#8C6A43'
-        : '#3D2B1F';
+  if (variant === 'white-medallion') {
+    return (
+      <span
+        className={className}
+        aria-hidden="true"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexShrink: 0,
+          width: size,
+          height: size,
+          borderRadius: '9999px',
+          backgroundColor: '#3D2B1F',
+          border: '1.5px solid #8C6A43',
+          boxShadow: 'inset 0 0 0 2.5px #3D2B1F, inset 0 0 0 3.25px rgba(250, 248, 244, 0.22)',
+          overflow: 'hidden',
+          padding: Math.max(4, Math.round(size * 0.14)),
+        }}
+      >
+        <img
+          src={LOGO_SRC}
+          alt=""
+          draggable={false}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+          }}
+        />
+      </span>
+    );
+  }
+
+  if (variant === 'bronze' || variant === 'espresso') {
+    const fill = variant === 'bronze' ? '#8C6A43' : '#3D2B1F';
+    return (
+      <span
+        className={className}
+        aria-hidden="true"
+        style={{
+          display: 'inline-block',
+          flexShrink: 0,
+          width: size,
+          height: size,
+          backgroundColor: fill,
+          WebkitMaskImage: `url(${LOGO_SRC})`,
+          maskImage: `url(${LOGO_SRC})`,
+          WebkitMaskRepeat: 'no-repeat',
+          maskRepeat: 'no-repeat',
+          WebkitMaskPosition: 'center',
+          maskPosition: 'center',
+          WebkitMaskSize: 'contain',
+          maskSize: 'contain',
+        }}
+      />
+    );
+  }
 
   return (
-    <svg
+    <img
+      src={LOGO_SRC}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
       width={size}
       height={size}
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-hidden="true"
-    >
-      {variant === 'white-medallion' && (
-        <>
-          <circle cx="32" cy="32" r="30.5" fill="#3D2B1F" stroke="#8C6A43" strokeWidth="1.5" />
-          <circle cx="32" cy="32" r="27" stroke="rgba(250,248,244,0.22)" strokeWidth="0.75" />
-        </>
-      )}
-      {/* Outer droplet contour */}
-      <path
-        d="M32 10.5C32 10.5 17.5 27 17.5 38.2C17.5 46.2 24 52.5 32 52.5C40 52.5 46.5 46.2 46.5 38.2C46.5 27 32 10.5 32 10.5Z"
-        stroke={strokeColor}
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Inner golden spiral droplet wave */}
-      <path
-        d="M32 48.2C26.2 48.2 21.8 43.7 21.8 38.1C21.8 33.4 25.5 29.6 30.2 29.6C34 29.6 37 32.6 37 36.3C37 39.4 34.5 41.8 31.5 41.8C29 41.8 27 39.8 27 37.4C27 35.6 28.5 34.2 30.3 34.2C31.6 34.2 32.6 35.2 32.6 36.5"
-        stroke={strokeColor}
-        strokeWidth="1.95"
-        strokeLinecap="round"
-      />
-      {/* Delicate salt crystal sparkle */}
-      <circle cx="32" cy="21.5" r="1.35" fill={strokeColor} />
-    </svg>
+      style={{
+        width: size,
+        height: size,
+        flexShrink: 0,
+        objectFit: 'contain',
+      }}
+    />
   );
 };
 
