@@ -106,7 +106,7 @@ async function sendViaResend(
     html: string;
     text: string;
   }
-): Promise<{ ok: boolean; error?: string }> {
+): Promise<{ ok: boolean; id?: string; error?: string }> {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -120,7 +120,9 @@ async function sendViaResend(
     const body = await res.text().catch(() => '');
     return { ok: false, error: `Resend HTTP ${res.status}: ${body.slice(0, 240)}` };
   }
-  return { ok: true };
+
+  const data = (await res.json().catch(() => ({}))) as { id?: string };
+  return { ok: true, id: data.id };
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -146,7 +148,7 @@ export async function POST(request: Request): Promise<Response> {
     const isSpanish = body.lang !== 'en';
 
     if (!serviceName || !date || !time || !clientName || !phone || !EMAIL_RE.test(email)) {
-      metric('booking.submitted', 1, { outcome: 'validation_error' });
+      metric('booking.submitted', 1, { outcome: 'validation_error', provider: 'resend' });
       return Response.json(
         { ok: false, error: 'Missing or invalid booking fields.' },
         { status: 400 }
@@ -155,12 +157,12 @@ export async function POST(request: Request): Promise<Response> {
 
     const resendApiKey = process.env.RESEND_API_KEY;
     if (!resendApiKey) {
-      metric('booking.submitted', 1, { outcome: 'fallback', provider: 'formsubmit' });
-      return Response.json({
-        ok: false,
-        fallback: 'formsubmit',
-        referenceId,
-      });
+      console.error('RESEND_API_KEY is not configured in Vercel environment variables.');
+      metric('booking.submitted', 1, { outcome: 'misconfigured', provider: 'resend' });
+      return Response.json(
+        { ok: false, error: 'Email service is not configured (missing RESEND_API_KEY).' },
+        { status: 503 }
+      );
     }
 
     const fromAddress =
@@ -244,9 +246,8 @@ export async function POST(request: Request): Promise<Response> {
       return Response.json(
         {
           ok: false,
-          fallback: 'formsubmit',
           referenceId,
-          error: ownerRes.error || clientRes.error || 'Email delivery failed',
+          error: ownerRes.error || clientRes.error || 'Email delivery failed.',
         },
         { status: 502 }
       );
@@ -261,7 +262,7 @@ export async function POST(request: Request): Promise<Response> {
     });
   } catch (error) {
     console.error('Booking handler error:', error);
-    metric('booking.submitted', 1, { outcome: 'error', provider: 'unknown' });
+    metric('booking.submitted', 1, { outcome: 'error', provider: 'resend' });
     return Response.json(
       { ok: false, error: 'Unexpected error processing booking.' },
       { status: 500 }

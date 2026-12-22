@@ -211,45 +211,22 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           <div className="booking__card">
             {result ? (
               <div className="booking__confirm" role="status" aria-live="polite">
-                <div
-                  className={`booking__confirm-icon ${
-                    result.status === 'needs-activation' ? 'booking__confirm-icon--warn' : ''
-                  }`}
-                >
-                  {result.status === 'needs-activation' ? (
-                    <AlertCircle size={38} />
-                  ) : (
-                    <CheckCircle2 size={38} />
-                  )}
+                <div className="booking__confirm-icon">
+                  <CheckCircle2 size={38} />
                 </div>
                 <span className="eyebrow">
-                  {result.status === 'needs-activation'
-                    ? lang === 'es'
-                      ? 'Activación Pendiente'
-                      : 'Activation Required'
-                    : lang === 'es'
-                      ? 'Reserva Enviada'
-                      : 'Reservation Sent'}{' '}
-                  · {result.referenceId}
+                  {lang === 'es' ? 'Reserva Enviada' : 'Reservation Sent'} · {result.referenceId}
                 </span>
                 <h3 className="booking__confirm-title">
                   {lang === 'es'
                     ? `Gracias, ${clientName}`
                     : `Thank you, ${clientName}`}
                 </h3>
-                {result.status === 'needs-activation' ? (
-                  <p className="booking__confirm-text">
-                    {lang === 'es'
-                      ? `El servicio de correo envió un enlace de activación única a ${result.recipientEmail}. Una vez activado, las reservas y la copia al cliente se enviarán automáticamente. Mientras tanto, puedes confirmar ahora mismo por WhatsApp o correo:`
-                      : `Our email relay sent a one-time activation link to ${result.recipientEmail}. Once activated, reservations and sender copies will deliver automatically. Meanwhile, send your booking right away via WhatsApp or email:`}
-                  </p>
-                ) : (
-                  <p className="booking__confirm-text">
-                    {lang === 'es'
-                      ? `Tu reserva para ${currentService.name} (${currentOption.durationLabel}, ${priceDisplay}) el ${date} a las ${time} fue enviada a ${result.recipientEmail}, con una copia enviada a ${result.senderCopyEmail}.`
-                      : `Your reservation for ${currentService.name} (${currentOption.durationLabel}, ${priceDisplay}) on ${date} at ${time} was sent to ${result.recipientEmail}, with a copy sent to ${result.senderCopyEmail}.`}
-                  </p>
-                )}
+                <p className="booking__confirm-text">
+                  {lang === 'es'
+                    ? `Tu reserva para ${currentService.name} (${currentOption.durationLabel}, ${priceDisplay}) el ${date} a las ${time} fue enviada a ${result.recipientEmail}, con una copia enviada a ${result.senderCopyEmail}.`
+                    : `Your reservation for ${currentService.name} (${currentOption.durationLabel}, ${priceDisplay}) on ${date} at ${time} was sent to ${result.recipientEmail}, with a copy sent to ${result.senderCopyEmail}.`}
+                </p>
 
                 <div className="booking__confirm-actions">
                   <a
