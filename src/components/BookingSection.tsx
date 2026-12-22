@@ -326,7 +326,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       {lang === 'es' ? '3. Fecha Preferida' : '3. Preferred Date'}
                     </label>
                     <span id="booking-date-hint" className="field-hint">
-                      {lang === 'es' ? 'Selecciona una fecha a partir de hoy.' : 'Choose a date from today onward.'}
+                      {lang === 'es' ? 'Fecha a partir de hoy.' : 'Date from today onward.'}
                     </span>
                     <input
                       id="booking-date"
@@ -381,6 +381,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     <label htmlFor="booking-name" className="field-label">
                       {lang === 'es' ? 'Nombre Completo' : 'Full Name'}
                     </label>
+                    <span id="booking-name-hint" className="field-hint">
+                      {lang === 'es' ? 'Nombre y apellido.' : 'Your first and last name.'}
+                    </span>
                     <input
                       id="booking-name"
                       name="clientName"
@@ -392,6 +395,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       required
+                      aria-describedby="booking-name-hint"
                       data-error="booking-name-error"
                     />
                     <div id="booking-name-error" className="field-error">
@@ -409,7 +413,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       {lang === 'es' ? 'Teléfono / WhatsApp' : 'Phone / WhatsApp'}
                     </label>
                     <span id="booking-phone-hint" className="field-hint">
-                      {lang === 'es' ? 'Formato: 87316137 o +506 8731 6137' : 'Format: 87316137 or +506 8731 6137'}
+                      {lang === 'es' ? 'Ej: +506 87316137' : 'e.g. +506 87316137'}
                     </span>
                     <input
                       id="booking-phone"
@@ -418,7 +422,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       autoComplete="tel"
                       pattern="[0-9+\-\s()]{8,20}"
                       className="field-control"
-                      placeholder="8731 6137"
+                      placeholder="+506 87316137"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       required

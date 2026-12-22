@@ -60,7 +60,7 @@ export const CONTACT_INFO = {
   tagline: 'ESENCIA • PRESENCIA • CONEXIÓN',
   recipientName: 'Maria Fernanda Torres Guevara',
   email: 'fer_tg@hotmail.es',
-  phoneDisplay: '87316137',
+  phoneDisplay: '+506 87316137',
   phoneHref: 'tel:+50687316137',
   whatsappHref: 'https://wa.me/50687316137',
   location: 'Costa Rica',

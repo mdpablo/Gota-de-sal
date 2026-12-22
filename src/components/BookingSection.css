@@ -12,9 +12,13 @@
 
 .booking__layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
+}
+
+.booking__layout > * {
+  min-width: 0;
 }
 
 .booking__summary {
@@ -84,7 +88,8 @@
 }
 
 .booking__card {
-  padding: clamp(1.35rem, 3.5vw, 2.2rem);
+  min-width: 0;
+  padding: clamp(1.25rem, 3.5vw, 2.2rem);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -95,25 +100,30 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .booking__fieldset {
   margin: 0;
   padding: 0;
   border: 0;
+  min-inline-size: 0;
+  width: 100%;
 }
 
 .booking__mode-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
 }
 
 .booking__mode-btn {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
+  width: 100%;
   text-align: left;
   padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);
@@ -123,14 +133,25 @@
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.booking__mode-btn svg {
+  flex-shrink: 0;
+  color: var(--bronze);
+}
+
 .booking__mode-btn span {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.booking__mode-btn strong,
+.booking__mode-btn small {
+  overflow-wrap: break-word;
 }
 
 .booking__mode-btn small {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -143,8 +164,13 @@
 
 .booking__row {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.booking__row > * {
+  min-width: 0;
 }
 
 .booking__submit {
@@ -203,15 +229,21 @@
   font-size: 0.88rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 460px) {
+  .booking__mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 680px) {
   .booking__row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 960px) {
   .booking__layout {
-    grid-template-columns: 0.82fr 1.18fr;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   }
 
   .booking__summary {

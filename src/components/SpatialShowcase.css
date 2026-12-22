@@ -69,12 +69,13 @@
 
 .hero__title-script {
   display: block;
-  margin-top: 0.18rem;
-  font-family: var(--font-script);
+  margin-top: 0.35rem;
+  font-family: 'Breathing', var(--font-hero-script);
   font-weight: 400;
-  font-size: clamp(2.1rem, 6.2vw, 3.35rem);
+  font-size: clamp(1.9rem, 5.2vw, 3.05rem);
   color: var(--bronze);
-  line-height: 1.05;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
 }
 
 .hero__lead {

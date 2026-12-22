@@ -215,7 +215,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                       type="tel"
                       autoComplete="tel"
                       className="field-control"
-                      placeholder="8731 6137"
+                      placeholder="+506 87316137"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />
