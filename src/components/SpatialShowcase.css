@@ -71,7 +71,9 @@
   display: block;
   margin-top: 0.35rem;
   font-family: 'Breathing', var(--font-hero-script);
-  font-weight: 400;
+  font-weight: normal;
+  font-style: italic;
+  font-synthesis: style;
   font-size: clamp(1.9rem, 5.2vw, 3.05rem);
   color: var(--bronze);
   line-height: 1.32;
