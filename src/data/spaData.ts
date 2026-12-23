@@ -73,12 +73,12 @@ export const SPA_SERVICES: SpaService[] = [
     category: 'in-home',
     name: 'Marea Serena',
     subtitle: {
-      es: 'Calma suave en tu espacio',
-      en: 'Gentle calm in your space',
+      es: 'Masaje relajante suave en tu espacio',
+      en: 'Gentle relaxing massage in your space',
     },
     description: {
-      es: 'Masaje relajante de cuerpo completo con aceites botánicos tibios y ritmo fluido inspirado en la marea para liberar el estrés cotidiano.',
-      en: 'Full-body relaxing massage with warm botanical oils and a gentle tidal rhythm designed to dissolve everyday tension.',
+      es: 'Masaje relajante de cuerpo completo con aceites botánicos tibios y ritmo fluido inspirado en la marea para favorecer la relajación y liberar el estrés cotidiano.',
+      en: 'Full-body relaxing massage with warm botanical oils and a gentle tidal rhythm designed for deep muscle relaxation and everyday stress relief.',
     },
     highlights: {
       es: ['Camilla y linos orgánicos incluidos', 'Aromaterapia botánica', 'Ritmo envolvente y restaurador'],
@@ -94,12 +94,12 @@ export const SPA_SERVICES: SpaService[] = [
     category: 'in-home',
     name: 'Marea Profunda',
     subtitle: {
-      es: 'Liberación muscular consciente',
-      en: 'Mindful deep release',
+      es: 'Terapia descontracturante consciente',
+      en: 'Mindful muscle tension therapy',
     },
     description: {
-      es: 'Trabajo terapéutico prolongado que desbloquea contracturas profundas en espalda, cuello y hombros, devolviendo ligereza y amplitud.',
-      en: 'Extended therapeutic bodywork targeting deep tension in the back, neck, and shoulders to restore ease and mobility.',
+      es: 'Terapia descontracturante prolongada que alivia cada contractura profunda en espalda, cuello y hombros, devolviendo ligereza y bienestar.',
+      en: 'Extended therapeutic massage targeting deep muscle tension in the back, neck, and shoulders to restore ease, mobility, and well-being.',
     },
     highlights: {
       es: ['Presión personalizada', 'Compresas tibias', 'Enfoque descontracturante'],
@@ -115,12 +115,12 @@ export const SPA_SERVICES: SpaService[] = [
     category: 'in-home',
     name: 'Océano Interior',
     subtitle: {
-      es: 'Inmersión holística de 2 horas',
-      en: 'Two-hour holistic immersion',
+      es: 'Experiencia spa holístico de 2 horas',
+      en: 'Two-hour holistic spa experience',
     },
     description: {
-      es: 'Nuestro ritual a domicilio más completo: masaje integral lento, trabajo craneofacial, reflexología suave y pausa sensorial profunda.',
-      en: 'Our most complete in-home ritual: unhurried full-body massage, craniofacial release, gentle reflexology, and deep sensory stillness.',
+      es: 'Nuestro ritual holístico a domicilio más completo: masaje integral lento, terapia craneofacial, reflexología suave y relajación sensorial profunda.',
+      en: 'Our most complete holistic in-home spa experience: unhurried full-body massage, craniofacial therapy, gentle reflexology, and deep relaxation.',
     },
     highlights: {
       es: ['Experiencia integral de 120 min', 'Masaje facial y craneal', 'Ritual de aromaterapia y respiración'],
@@ -137,12 +137,12 @@ export const SPA_SERVICES: SpaService[] = [
     category: 'studio',
     name: 'Anti-Stress',
     subtitle: {
-      es: 'Relajación sensorial en estudio',
-      en: 'Sensory relaxation at the studio',
+      es: 'Masaje relajante sensorial en studio',
+      en: 'Relaxing sensory studio massage',
     },
     description: {
-      es: 'Movimientos largos, cálidos y rítmicos pensados para aquietar el sistema nervioso y reconectar cuerpo y mente.',
-      en: 'Long, warm, rhythmic strokes crafted to quiet the nervous system and reconnect body and mind.',
+      es: 'Masaje relajante con movimientos largos, cálidos y rítmicos pensados para aquietar el sistema nervioso y renovar tu bienestar en nuestro studio.',
+      en: 'Relaxing massage with long, warm, rhythmic strokes crafted for deep muscle relaxation and calm at our wellness studio.',
     },
     highlights: {
       es: ['Aceites esenciales cálidos', 'Ambiente sonoro envolvente', 'Disponible en 60–75m o 90m'],
@@ -158,12 +158,12 @@ export const SPA_SERVICES: SpaService[] = [
     category: 'studio',
     name: 'Therapeutic',
     subtitle: {
-      es: 'Equilibrio y recuperación corporal',
-      en: 'Targeted recovery & balance',
+      es: 'Terapia clínica y recuperación corporal',
+      en: 'Clinical massage therapy & recovery',
     },
     description: {
-      es: 'Sesión enfocada en aliviar sobrecargas posturales y fatiga muscular combinando técnicas miofasciales y presión controlada.',
-      en: 'Focused session to relieve postural strain and muscular fatigue combining myofascial techniques with controlled pressure.',
+      es: 'Sesión de terapia en clínica enfocada en aliviar contractura postural y fatiga muscular combinando técnicas miofasciales y presión controlada.',
+      en: 'Focused clinic therapy session to relieve postural muscle tension and fatigue combining myofascial techniques with controlled pressure.',
     },
     highlights: {
       es: ['Evaluación inicial breve', 'Trabajo focalizado por zonas', 'Mejora de movilidad'],
@@ -178,12 +178,12 @@ export const SPA_SERVICES: SpaService[] = [
     category: 'studio',
     name: 'Deep Tissue',
     subtitle: {
-      es: 'Tejido profundo y precisión',
-      en: 'Precision deep bodywork',
+      es: 'Masaje de tejido profundo y precisión',
+      en: 'Precision deep tissue massage',
     },
     description: {
-      es: 'Técnica intensa y lenta sobre capas musculares profundas y fascia, ideal para deportistas o tensiones crónicas.',
-      en: 'Slow, intentional pressure across deep muscle layers and fascia—ideal for athletes or chronic tension.',
+      es: 'Masaje de tejido profundo con técnica intensa y lenta sobre capas musculares profundas y fascia, ideal para deportistas o contracturas crónicas.',
+      en: 'Deep tissue massage applying slow, intentional pressure across deep muscle layers and fascia—ideal for athletes or chronic muscle tension.',
     },
     highlights: {
       es: ['Liberación miofascial profunda', 'Presión firme y consciente', 'Recuperación muscular'],
@@ -198,12 +198,12 @@ export const SPA_SERVICES: SpaService[] = [
     category: 'studio',
     name: 'Gota de Sal Signature',
     subtitle: {
-      es: 'Nuestro ritual insignia de autor',
-      en: 'Our signature house ritual',
+      es: 'Experiencia spa holístico de autor',
+      en: 'Signature holistic spa experience',
     },
     description: {
-      es: 'Dos horas de pura presencia: fusión de masaje terapéutico, calor mineral, aromaterapia exclusiva y cierre sensorial con esencias botánicas.',
-      en: 'Two hours of pure presence: a fusion of therapeutic bodywork, mineral warmth, bespoke aromatherapy, and a botanical sensory finish.',
+      es: 'Dos horas de pura presencia en nuestro studio: fusión de masaje terapéutico, calor mineral, aromaterapia exclusiva y relajación holística.',
+      en: 'Two hours of pure presence at our studio: a holistic fusion of therapeutic massage, mineral warmth, bespoke aromatherapy, and deep relaxation.',
     },
     highlights: {
       es: ['Ritual exclusivo de 120 min', 'Piedras cálidas y aromaterapia', 'Esencia • Presencia • Conexión'],
@@ -225,18 +225,18 @@ export const SPATIAL_SCENES: SpatialScene[] = [
       en: '01 · In-Home Spa',
     },
     title: {
-      es: 'Tu Hogar, Tu Santuario',
-      en: 'Your Home, Your Sanctuary',
+      es: 'Masaje a Domicilio, Tu Santuario',
+      en: 'In-Home Massage, Your Sanctuary',
     },
     scriptTag: 'Marea Serena · Profunda · Océano',
     description: {
-      es: 'Transformamos tu espacio con camilla profesional, linos naturales, aromas botánicos y calma sin salir de casa.',
-      en: 'We transform your space with a spa table, natural linens, warm botanical oils, and serenity without leaving home.',
+      es: 'Transformamos tu espacio con camilla profesional, linos naturales, masaje relajante o descontracturante y bienestar sin salir de casa.',
+      en: 'We transform your space with a spa table, natural linens, warm botanical oils, and relaxing massage therapy without leaving home.',
     },
     image: '/images/scene-inhome.jpg',
     imageAlt: {
-      es: 'Camilla de masaje con linos cálidos, toallas dobladas, aceite esencial y sal marina en luz natural',
-      en: 'Sunlit in-home massage setup with warm linen table, folded towels, essential oil and sea salt',
+      es: 'Experiencia spa a domicilio con camilla de masaje relajante, linos cálidos, aceite esencial botánico y sal marina',
+      en: 'In-home spa experience setup with sunlit massage table, folded linens, botanical essential oil, and sea salt for muscle relaxation',
     },
     priceBadge: '$85 – $130 · ₡38.000 – ₡60.000',
     durationBadge: '60 – 120 min',
@@ -246,22 +246,22 @@ export const SPATIAL_SCENES: SpatialScene[] = [
     id: 'scene-studio',
     category: 'studio',
     eyebrow: {
-      es: '02 · Estudio Gota de Sal',
-      en: '02 · The Studio',
+      es: '02 · Studio y Clínica',
+      en: '02 · Studio & Clinic',
     },
     title: {
-      es: 'Calma en Piedra y Luz',
-      en: 'Stillness in Stone & Light',
+      es: 'Studio de Terapia y Calma',
+      en: 'Massage Therapy Studio & Clinic',
     },
     scriptTag: 'Anti-Stress · Therapeutic · Deep Tissue',
     description: {
-      es: 'Un refugio íntimo diseñado en tonos arena y madera para desconectar del ruido y sumergirte en un descanso profundo.',
-      en: 'An intimate sanctuary in warm sand and wood tones created to quiet the outside world and invite deep rest.',
+      es: 'Un studio y clínica íntima diseñada en tonos arena y madera para terapia de tejido profundo, alivio de contracturas y relajación.',
+      en: 'An intimate studio and wellness clinic in warm sand and wood tones crafted for deep tissue therapy, muscle tension relief, and relaxation.',
     },
     image: '/images/scene-studio.jpg',
     imageAlt: {
-      es: 'Estudio de spa minimalista con paredes de travertino, linterna de bronce y piedras volcánicas',
-      en: 'Minimalist spa studio with travertine walls, bronze lantern, and smooth basalt massage stones',
+      es: 'Studio y clínica holística de masaje terapéutico y tejido profundo con paredes de travertino, linterna de bronce y piedras volcánicas',
+      en: 'Minimalist holistic massage studio and therapy clinic with travertine walls, bronze lantern, and smooth basalt stones',
     },
     priceBadge: '$70 – $115',
     durationBadge: '60 – 90 min',
@@ -275,18 +275,18 @@ export const SPATIAL_SCENES: SpatialScene[] = [
       en: '03 · Signature Ritual',
     },
     title: {
-      es: 'Gota de Sal Signature',
-      en: 'Gota de Sal Signature',
+      es: 'Gota de Sal Signature Holístico',
+      en: 'Gota de Sal Holistic Signature',
     },
     scriptTag: 'Experiencia Insignia',
     description: {
-      es: '120 minutos de alquimia sensorial: aceites botánicos tibios, minerales de sal marina y técnicas envolventes a tu medida.',
-      en: '120 minutes of sensory alchemy: warm botanical oils, sea-salt minerals, and bespoke enveloping bodywork.',
+      es: '120 minutos de experiencia spa holístico: aceites botánicos tibios, sal marina y masaje terapéutico a tu medida.',
+      en: '120 minutes of holistic spa experience: warm botanical oils, sea-salt minerals, and bespoke therapeutic massage.',
     },
     image: '/images/scene-signature.jpg',
     imageAlt: {
-      es: 'Aceite botánico dorado vertiéndose en cerámica artesanal junto a cristales de sal marina y hojas secas',
-      en: 'Golden botanical oil pouring into handmade ceramic dish beside sea salt crystals and dried botanicals',
+      es: 'Ritual de experiencia spa holístico con aceite botánico dorado, cristales de sal marina y hojas secas para masaje relajante',
+      en: 'Holistic spa experience still life with golden botanical massage oil, coarse sea salt crystals, and dried botanicals on travertine',
     },
     priceBadge: '$130',
     durationBadge: '120 min',
@@ -300,18 +300,18 @@ export const SPATIAL_SCENES: SpatialScene[] = [
       en: '04 · Organic Philosophy',
     },
     title: {
-      es: 'Esencia, Presencia y Conexión',
-      en: 'Essence, Presence & Connection',
+      es: 'Esencia, Bienestar y Relajación',
+      en: 'Essence, Well-being & Relaxation',
     },
     scriptTag: 'Armonía Fibonacci',
     description: {
-      es: 'Cada sesión honra los ritmos naturales del cuerpo—como la espiral de la caracola y el pulso sereno del océano.',
-      en: 'Every ritual honors the body’s natural rhythm—like the golden spiral of a nautilus shell and the steady pulse of the sea.',
+      es: 'Cada terapia holística honra el ritmo natural de tu cuerpo junto a una terapeuta dedicada a tu relajación y equilibrio.',
+      en: 'Every holistic therapy honors your body’s natural rhythm with a dedicated massage therapist focused on lasting well-being.',
     },
     image: '/images/scene-essence.jpg',
     imageAlt: {
-      es: 'Piedras de río, caracola en espiral y gota de agua sobre piedra cálida con sombras de hojas',
-      en: 'River stones, spiral seashell, and luminous water droplet on warm stone with dappled leaf shadows',
+      es: 'Composición zen de bienestar holístico y relajación con piedras de río, caracola en espiral y gota de agua sobre piedra cálida',
+      en: 'Zen holistic well-being and relaxation composition with smooth river stones, spiral seashell, and water droplet on warm stone',
     },
     priceBadge: 'Ritual Personalizado',
     durationBadge: 'Bespoke',

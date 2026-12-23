@@ -78,15 +78,15 @@ export const ExperiencesMenu: React.FC<ExperiencesMenuProps> = ({ lang, onBookSe
             {lang === 'es' ? 'Carta de Experiencias' : 'Menu of Experiences'}
           </span>
           <h2 className="section-heading">
-            {lang === 'es' ? 'Rituales de ' : 'Rituals of '}
+            {lang === 'es' ? 'Masajes y Rituales de ' : 'Massage Therapy & '}
             <span className="script-accent">
-              {lang === 'es' ? 'Bienestar' : 'Wellbeing'}
+              {lang === 'es' ? 'Bienestar' : 'Well-being'}
             </span>
           </h2>
           <p className="experiences__lead">
             {lang === 'es'
-              ? 'Elige entre la comodidad de nuestro Spa a Domicilio o la atmósfera íntima de nuestro Estudio.'
-              : 'Choose between the serenity of our In-Home Spa or the intimate sanctuary of our Studio.'}
+              ? 'Elige entre la comodidad de nuestro Spa a Domicilio o la atmósfera íntima de nuestro Studio y clínica de terapia holística.'
+              : 'Choose between the serenity of our In-Home Spa or the intimate sanctuary of our holistic massage studio and clinic.'}
           </p>
           <BotanicalDivider />
 
@@ -129,9 +129,11 @@ export const ExperiencesMenu: React.FC<ExperiencesMenuProps> = ({ lang, onBookSe
             <div className="menu-group__head">
               <div>
                 <span className="menu-group__kicker">
-                  {lang === 'es' ? 'Spa a Domicilio' : 'Mobile Sanctuary'}
+                  {lang === 'es' ? 'Terapia de Masaje a Domicilio' : 'Mobile Massage Therapy'}
                 </span>
-                <h3 className="menu-group__title">In-Home Spa</h3>
+                <h3 className="menu-group__title">
+                  {lang === 'es' ? 'In-Home Spa · Masaje a Domicilio' : 'In-Home Spa Experience'}
+                </h3>
               </div>
               <p className="menu-group__note">
                 <MapPin size={15} aria-hidden="true" />
@@ -154,9 +156,11 @@ export const ExperiencesMenu: React.FC<ExperiencesMenuProps> = ({ lang, onBookSe
             <div className="menu-group__head">
               <div>
                 <span className="menu-group__kicker">
-                  {lang === 'es' ? 'Sesiones en Estudio' : 'In-Studio Sessions'}
+                  {lang === 'es' ? 'Sesiones en Clínica y Studio' : 'In-Studio Clinic Sessions'}
                 </span>
-                <h3 className="menu-group__title">Studio</h3>
+                <h3 className="menu-group__title">
+                  {lang === 'es' ? 'Studio & Clínica de Masaje' : 'Studio & Massage Clinic'}
+                </h3>
               </div>
               <p className="menu-group__note">
                 <Sparkles size={15} aria-hidden="true" />

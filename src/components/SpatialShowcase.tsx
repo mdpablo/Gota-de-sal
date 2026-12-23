@@ -328,13 +328,15 @@ export const SpatialShowcase: React.FC<SpatialShowcaseProps> = ({ lang, onSelect
 
           <h1 className="hero__title">
             Gota de Sal
-            <span className="hero__title-script">Experiencia Spa</span>
+            <span className="hero__title-script">
+              {lang === 'es' ? 'Experiencia Spa' : 'Spa Experience'}
+            </span>
           </h1>
 
           <p className="hero__lead">
             {lang === 'es'
-              ? 'Un refugio sensorial en armonía con el ritmo natural del océano. Explora nuestros ambientes y rituales en 3D—en tu hogar o en nuestro estudio.'
-              : 'A sensory sanctuary attuned to the quiet rhythm of the sea. Explore our spatial spa environments and treatments—in your home or at our studio.'}
+              ? 'Terapia de masaje relajante, descontracturante y tejido profundo para tu bienestar holístico. Explora nuestra experiencia spa en studio, clínica o a domicilio.'
+              : 'Relaxing massage, deep tissue therapy, and muscle tension relief for holistic well-being. Explore our spa experience in your home or at our studio clinic.'}
           </p>
 
           <div className="hero__actions">

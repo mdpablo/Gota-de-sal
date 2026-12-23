@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         </div>
 
         <nav className="footer__col" aria-label={lang === 'es' ? 'Enlaces rápidos' : 'Quick links'}>
-          <h4 className="footer__heading">{lang === 'es' ? 'Explorar' : 'Quick Links'}</h4>
+          <h3 className="footer__heading">{lang === 'es' ? 'Explorar' : 'Quick Links'}</h3>
           <ul className="footer__links">
             <li>
               <a href="#home">{lang === 'es' ? 'Inicio' : 'Home'}</a>
@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         </nav>
 
         <div className="footer__col">
-          <h4 className="footer__heading">{lang === 'es' ? 'Contacto' : 'Contact'}</h4>
+          <h3 className="footer__heading">{lang === 'es' ? 'Contacto' : 'Contact'}</h3>
           <ul className="footer__links">
             <li>
               <a href={CONTACT_INFO.phoneHref} className="footer__contact-link">

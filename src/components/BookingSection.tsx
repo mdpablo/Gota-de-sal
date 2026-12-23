@@ -158,9 +158,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
             {lang === 'es' ? 'Reserva tu Pausa' : 'Reserve Your Pause'}
           </span>
           <h2 className="section-heading">
-            {lang === 'es' ? 'Agenda tu ' : 'Book Your '}
+            {lang === 'es' ? 'Agenda tu Masaje y ' : 'Book Your Massage & '}
             <span className="script-accent">
-              {lang === 'es' ? 'Experiencia' : 'Experience'}
+              {lang === 'es' ? 'Experiencia Spa' : 'Spa Experience'}
             </span>
           </h2>
           <BotanicalDivider />

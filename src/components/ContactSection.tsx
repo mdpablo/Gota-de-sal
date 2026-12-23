@@ -81,9 +81,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
             {lang === 'es' ? 'Conexión Directa' : 'Direct Connection'}
           </span>
           <h2 className="section-heading">
-            {lang === 'es' ? 'Hablemos de tu ' : 'Let’s Plan Your '}
+            {lang === 'es' ? 'Conecta con tu ' : 'Connect with Your '}
             <span className="script-accent">
-              {lang === 'es' ? 'Bienestar' : 'Ritual'}
+              {lang === 'es' ? 'Terapeuta' : 'Therapist'}
             </span>
           </h2>
           <BotanicalDivider />
