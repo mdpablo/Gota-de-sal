@@ -1,6 +1,6 @@
 import { CONTACT_INFO, SPA_SERVICES, type Language } from '../data/spaData';
 
-export const SITE_ORIGIN = 'https://gota-de-sal.vercel.app';
+export const SITE_ORIGIN = 'https://www.gotadesalspa.com';
 
 export const SEO_CONFIG: Record<
   Language,

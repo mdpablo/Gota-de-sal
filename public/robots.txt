@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://gota-de-sal.vercel.app/sitemap.xml
+Sitemap: https://www.gotadesalspa.com/sitemap.xml
