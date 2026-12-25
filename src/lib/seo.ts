@@ -99,7 +99,7 @@ export function buildStructuredData(lang: Language) {
     ],
     telephone: '+50687316137',
     email: CONTACT_INFO.email,
-    priceRange: '$70 - $130',
+    priceRange: '$70 - $135',
     currenciesAccepted: 'USD, CRC',
     areaServed: {
       '@type': 'Country',
@@ -123,18 +123,28 @@ export function buildStructuredData(lang: Language) {
       name: cfg.catalogName,
       itemListElement: SPA_SERVICES.map((service) => {
         const primaryOpt = service.options[0];
-        const modeLabel = service.category === 'in-home' ? 'In-Home Spa' : 'Studio';
-        const durations = service.options.map((o) => o.durationLabel).join(' / ');
+        const modeLabel =
+          service.category === 'in-home'
+            ? lang === 'es'
+              ? 'Experiencia Spa a Domicilio'
+              : 'In-Home Spa Experience'
+            : lang === 'es'
+              ? 'Experiencias de Masaje en Estudio'
+              : 'Studio Massage Experiences';
+        const priceSummary = service.options
+          .map((o) => `$${o.priceUsd} / ${o.priceCrc} · ${o.durationLabel}`)
+          .join(' | ');
+        const localizedName = service.name[lang];
         return {
           '@type': 'Offer',
-          name: `${service.name} (${modeLabel} · ${durations})`,
+          name: `${localizedName} (${modeLabel} · ${priceSummary})`,
           price: String(primaryOpt.priceUsd),
           priceCurrency: 'USD',
           itemOffered: {
             '@type': 'Service',
-            name: `${service.name} — ${service.subtitle[lang]}`,
+            name: localizedName,
             serviceType: modeLabel,
-            description: service.description[lang],
+            description: `${service.description[lang]} (${priceSummary})`,
           },
         };
       }),

@@ -120,7 +120,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     const response = await submitBooking({
       category,
       serviceId: currentService.id,
-      serviceName: currentService.name,
+      serviceName: currentService.name[lang],
       durationLabel: currentOption.durationLabel,
       priceDisplay,
       date,
@@ -172,13 +172,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
             <span className="booking__summary-kicker">
               {category === 'in-home'
                 ? lang === 'es'
-                  ? 'Modalidad · Spa a Domicilio'
-                  : 'Mode · In-Home Spa'
+                  ? 'EXPERIENCIA SPA A DOMICILIO'
+                  : 'IN-HOME SPA EXPERIENCE'
                 : lang === 'es'
-                  ? 'Modalidad · Estudio'
-                  : 'Mode · Studio'}
+                  ? 'EXPERIENCIAS DE MASAJE EN ESTUDIO'
+                  : 'STUDIO MASSAGE EXPERIENCES'}
             </span>
-            <h3 className="booking__summary-title">{currentService.name}</h3>
+            <h3 className="booking__summary-title">{currentService.name[lang]}</h3>
             <p className="booking__summary-desc">{currentService.description[lang]}</p>
 
             <div className="booking__summary-meta">
@@ -198,13 +198,15 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               </div>
             </div>
 
-            {category === 'in-home' && (
-              <p className="booking__travel-note">
-                {lang === 'es'
-                  ? 'Incluye camilla, linos y aromaterapia. Puede aplicar tarifa de traslado para ubicaciones alejadas.'
-                  : 'Includes spa table, linens & aromatherapy. A travel fee may apply for distant locations.'}
-              </p>
-            )}
+            <p className="booking__travel-note">
+              {category === 'in-home'
+                ? lang === 'es'
+                  ? 'Para ubicaciones lejanas, puede aplicar un cargo adicional por desplazamiento.'
+                  : 'An additional travel fee may apply for locations farther away.'
+                : lang === 'es'
+                  ? 'Servicio a domicilio disponible. Puede aplicarse un cargo adicional por desplazamiento.'
+                  : 'Home Service Available · Additional Travel Fee May Apply'}
+            </p>
           </aside>
 
           {/* Booking Form or Confirmation */}
@@ -224,8 +226,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 </h3>
                 <p className="booking__confirm-text">
                   {lang === 'es'
-                    ? `Tu reserva para ${currentService.name} (${currentOption.durationLabel}, ${priceDisplay}) el ${date} a las ${time} fue enviada a ${result.recipientEmail}, con una copia enviada a ${result.senderCopyEmail}.`
-                    : `Your reservation for ${currentService.name} (${currentOption.durationLabel}, ${priceDisplay}) on ${date} at ${time} was sent to ${result.recipientEmail}, with a copy sent to ${result.senderCopyEmail}.`}
+                    ? `Tu reserva para ${currentService.name[lang]} (${currentOption.durationLabel}, ${priceDisplay}) el ${date} a las ${time} fue enviada a ${result.recipientEmail}, con una copia enviada a ${result.senderCopyEmail}.`
+                    : `Your reservation for ${currentService.name[lang]} (${currentOption.durationLabel}, ${priceDisplay}) on ${date} at ${time} was sent to ${result.recipientEmail}, with a copy sent to ${result.senderCopyEmail}.`}
                 </p>
 
                 <div className="booking__confirm-actions">
@@ -325,7 +327,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     >
                       {servicesInCategory.map((s) => (
                         <option key={s.id} value={s.id}>
-                          {s.name}
+                          {s.name[lang]}
                         </option>
                       ))}
                     </select>

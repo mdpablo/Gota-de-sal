@@ -28,7 +28,7 @@ export const ExperiencesMenu: React.FC<ExperiencesMenuProps> = ({ lang, onBookSe
               {lang === 'es' ? 'Recomendado' : 'Signature Pick'}
             </span>
           )}
-          <h4 className="menu-card__name">{service.name}</h4>
+          <h4 className="menu-card__name">{service.name[lang]}</h4>
           <p className="menu-card__sub">{service.subtitle[lang]}</p>
         </div>
       </div>
@@ -132,15 +132,15 @@ export const ExperiencesMenu: React.FC<ExperiencesMenuProps> = ({ lang, onBookSe
                   {lang === 'es' ? 'Terapia de Masaje a Domicilio' : 'Mobile Massage Therapy'}
                 </span>
                 <h3 className="menu-group__title">
-                  {lang === 'es' ? 'In-Home Spa · Masaje a Domicilio' : 'In-Home Spa Experience'}
+                  {lang === 'es' ? 'EXPERIENCIA SPA A DOMICILIO' : 'IN-HOME SPA EXPERIENCE'}
                 </h3>
               </div>
               <p className="menu-group__note">
                 <MapPin size={15} aria-hidden="true" />
                 <span>
                   {lang === 'es'
-                    ? 'Nota: puede aplicar tarifa adicional de traslado para ubicaciones alejadas.'
-                    : 'Note: a travel fee may apply for distant locations.'}
+                    ? 'Para ubicaciones lejanas, puede aplicar un cargo adicional por desplazamiento.'
+                    : 'An additional travel fee may apply for locations farther away.'}
                 </span>
               </p>
             </div>
@@ -159,15 +159,15 @@ export const ExperiencesMenu: React.FC<ExperiencesMenuProps> = ({ lang, onBookSe
                   {lang === 'es' ? 'Sesiones en Clínica y Studio' : 'In-Studio Clinic Sessions'}
                 </span>
                 <h3 className="menu-group__title">
-                  {lang === 'es' ? 'Studio & Clínica de Masaje' : 'Studio & Massage Clinic'}
+                  {lang === 'es' ? 'EXPERIENCIAS DE MASAJE EN ESTUDIO' : 'STUDIO MASSAGE EXPERIENCES'}
                 </h3>
               </div>
               <p className="menu-group__note">
                 <Sparkles size={15} aria-hidden="true" />
                 <span>
                   {lang === 'es'
-                    ? 'Precios en USD · Atención privada con cita previa.'
-                    : 'Prices in USD · Private sanctuary by appointment only.'}
+                    ? 'Servicio a domicilio disponible. Puede aplicarse un cargo adicional por desplazamiento.'
+                    : 'Home Service Available · Additional Travel Fee May Apply'}
                 </span>
               </p>
             </div>

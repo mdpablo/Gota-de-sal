@@ -5,13 +5,16 @@ export interface DurationPrice {
   id: string;
   durationLabel: string;
   priceUsd: number;
-  priceCrc?: string;
+  priceCrc: string;
 }
 
 export interface SpaService {
   id: string;
   category: ServiceCategory;
-  name: string;
+  name: {
+    es: string;
+    en: string;
+  };
   subtitle: {
     es: string;
     en: string;
@@ -71,63 +74,71 @@ export const SPA_SERVICES: SpaService[] = [
   {
     id: 'marea-serena',
     category: 'in-home',
-    name: 'Marea Serena',
+    name: {
+      es: 'MAREA SERENA · SERENE TIDE',
+      en: 'MAREA SERENA · SERENE TIDE',
+    },
     subtitle: {
-      es: 'Masaje relajante suave en tu espacio',
-      en: 'Gentle relaxing massage in your space',
+      es: 'Relajación integral en tu espacio',
+      en: 'Full-body relaxation in your space',
     },
     description: {
-      es: 'Masaje relajante de cuerpo completo con aceites botánicos tibios y ritmo fluido inspirado en la marea para favorecer la relajación y liberar el estrés cotidiano.',
-      en: 'Full-body relaxing massage with warm botanical oils and a gentle tidal rhythm designed for deep muscle relaxation and everyday stress relief.',
+      es: 'Una experiencia de relajación integral, en una secuencia fluida que invita a volver a la calma.',
+      en: 'Full-body relaxation in a flowing sequence that invites you to return to inner calm.',
     },
     highlights: {
-      es: ['Camilla y linos orgánicos incluidos', 'Aromaterapia botánica', 'Ritmo envolvente y restaurador'],
-      en: ['Organic linens & table included', 'Botanical aromatherapy', 'Flowing restorative rhythm'],
+      es: ['Camilla y linos orgánicos incluidos', 'Aromaterapia botánica', 'Secuencia fluida y restauradora'],
+      en: ['Organic linens & table included', 'Botanical aromatherapy', 'Flowing restorative sequence'],
     },
     options: [
-      { id: 'marea-serena-60', durationLabel: '60 min', priceUsd: 85, priceCrc: '₡38.000' },
-      { id: 'marea-serena-75', durationLabel: '75 min', priceUsd: 85, priceCrc: '₡38.000' },
+      { id: 'marea-serena-60', durationLabel: '60 MIN', priceUsd: 85, priceCrc: '₡38.000' },
     ],
   },
   {
     id: 'marea-profunda',
     category: 'in-home',
-    name: 'Marea Profunda',
+    name: {
+      es: 'MAREA PROFUNDA · DEEP TIDE',
+      en: 'MAREA PROFUNDA · DEEP TIDE',
+    },
     subtitle: {
-      es: 'Terapia descontracturante consciente',
-      en: 'Mindful muscle tension therapy',
+      es: 'Experiencia personalizada a domicilio',
+      en: 'Personalized in-home experience',
     },
     description: {
-      es: 'Terapia descontracturante prolongada que alivia cada contractura profunda en espalda, cuello y hombros, devolviendo ligereza y bienestar.',
-      en: 'Extended therapeutic massage targeting deep muscle tension in the back, neck, and shoulders to restore ease, mobility, and well-being.',
+      es: 'Una experiencia personalizada con mayor dedicación a las zonas que necesitan atención.',
+      en: 'A personalized experience with more time dedicated to areas that need attention.',
     },
     highlights: {
-      es: ['Presión personalizada', 'Compresas tibias', 'Enfoque descontracturante'],
-      en: ['Customized pressure', 'Warm herbal compresses', 'Deep tension release'],
+      es: ['Presión personalizada', 'Compresas tibias', 'Mayor dedicación por zonas'],
+      en: ['Customized pressure', 'Warm herbal compresses', 'Focused attention to key areas'],
     },
     options: [
-      { id: 'marea-profunda-90', durationLabel: '90 min', priceUsd: 100, priceCrc: '₡45.000' },
+      { id: 'marea-profunda-90', durationLabel: '90 MIN', priceUsd: 100, priceCrc: '₡45.000' },
     ],
     featured: true,
   },
   {
     id: 'oceano-interior',
     category: 'in-home',
-    name: 'Océano Interior',
+    name: {
+      es: 'OCÉANO INTERIOR · INNER OCEAN',
+      en: 'OCÉANO INTERIOR · INNER OCEAN',
+    },
     subtitle: {
-      es: 'Experiencia spa holístico de 2 horas',
-      en: 'Two-hour holistic spa experience',
+      es: 'Trabajo corporal completo de 120 min',
+      en: 'Complete 120-min bodywork immersion',
     },
     description: {
-      es: 'Nuestro ritual holístico a domicilio más completo: masaje integral lento, terapia craneofacial, reflexología suave y relajación sensorial profunda.',
-      en: 'Our most complete holistic in-home spa experience: unhurried full-body massage, craniofacial therapy, gentle reflexology, and deep relaxation.',
+      es: 'Una experiencia de conexión profunda que permite dedicar mayor atención a cada parte del cuerpo, integrando sus necesidades en un trabajo corporal completo.',
+      en: 'A deeply immersive experience that allows more attention to each part of the body, integrating its needs into a complete bodywork session.',
     },
     highlights: {
-      es: ['Experiencia integral de 120 min', 'Masaje facial y craneal', 'Ritual de aromaterapia y respiración'],
-      en: ['Complete 120 min ritual', 'Cranial & facial massage', 'Aromatherapy & breathwork ritual'],
+      es: ['Trabajo corporal completo de 120 min', 'Atención integral a cada zona', 'Ritual de aromaterapia y calma'],
+      en: ['Complete 120 min bodywork session', 'Attentive full-body integration', 'Aromatherapy & calm ritual'],
     },
     options: [
-      { id: 'oceano-interior-120', durationLabel: '120 min', priceUsd: 130, priceCrc: '₡60.000' },
+      { id: 'oceano-interior-120', durationLabel: '120 MIN', priceUsd: 135, priceCrc: '₡60.000' },
     ],
   },
 
@@ -135,82 +146,94 @@ export const SPA_SERVICES: SpaService[] = [
   {
     id: 'anti-stress',
     category: 'studio',
-    name: 'Anti-Stress',
+    name: {
+      es: 'EXPERIENCIA ANTI-ESTRÉS',
+      en: 'ANTI-STRESS EXPERIENCE',
+    },
     subtitle: {
-      es: 'Masaje relajante sensorial en studio',
-      en: 'Relaxing sensory studio massage',
+      es: 'Relajación profunda en estudio',
+      en: 'Deep relaxation at the studio',
     },
     description: {
-      es: 'Masaje relajante con movimientos largos, cálidos y rítmicos pensados para aquietar el sistema nervioso y renovar tu bienestar en nuestro studio.',
-      en: 'Relaxing massage with long, warm, rhythmic strokes crafted for deep muscle relaxation and calm at our wellness studio.',
+      es: 'Una experiencia profundamente relajante diseñada para calmar el sistema nervioso, liberar la tensión acumulada y restaurar el equilibrio natural y el bienestar del cuerpo.',
+      en: "A deeply relaxing experience designed to calm the nervous system, release accumulated tension, and restore the body's natural balance and well-being.",
     },
     highlights: {
-      es: ['Aceites esenciales cálidos', 'Ambiente sonoro envolvente', 'Disponible en 60–75m o 90m'],
-      en: ['Warm essential oils', 'Immersive soundscape', 'Available in 60–75m or 90m'],
+      es: ['Aceites esenciales cálidos', 'Ambiente sonoro envolvente', 'Disponible en 60 min o 90 min'],
+      en: ['Warm essential oils', 'Immersive soundscape', 'Available in 60 min or 90 min'],
     },
     options: [
-      { id: 'anti-stress-60-75', durationLabel: '60–75 min', priceUsd: 70 },
-      { id: 'anti-stress-90', durationLabel: '90 min', priceUsd: 80 },
+      { id: 'anti-stress-60', durationLabel: '60 MIN', priceUsd: 70, priceCrc: '₡30.000' },
+      { id: 'anti-stress-90', durationLabel: '90 MIN', priceUsd: 80, priceCrc: '₡35.000' },
     ],
   },
   {
-    id: 'therapeutic',
+    id: 'personalized-wellness',
     category: 'studio',
-    name: 'Therapeutic',
+    name: {
+      es: 'MASAJE DE BIENESTAR PERSONALIZADO',
+      en: 'PERSONALIZED WELLNESS MASSAGE',
+    },
     subtitle: {
-      es: 'Terapia clínica y recuperación corporal',
-      en: 'Clinical massage therapy & recovery',
+      es: 'Alivio de tensión y soltura corporal',
+      en: 'Muscle tension relief & ease of movement',
     },
     description: {
-      es: 'Sesión de terapia en clínica enfocada en aliviar contractura postural y fatiga muscular combinando técnicas miofasciales y presión controlada.',
-      en: 'Focused clinic therapy session to relieve postural muscle tension and fatigue combining myofascial techniques with controlled pressure.',
+      es: 'Una experiencia de masaje personalizada, enfocada en aliviar la tensión muscular y atender las zonas de tensión acumulada o restricción de movimiento, favoreciendo una mayor sensación de soltura y bienestar corporal.',
+      en: 'A personalized massage experience focused on relieving muscle tension and addressing areas of accumulated tension or restricted movement, encouraging greater ease of movement and overall physical well-being.',
     },
     highlights: {
-      es: ['Evaluación inicial breve', 'Trabajo focalizado por zonas', 'Mejora de movilidad'],
-      en: ['Brief intake assessment', 'Targeted zone therapy', 'Improved mobility'],
+      es: ['Evaluación inicial breve', 'Trabajo focalizado por zonas', 'Mayor soltura y movilidad'],
+      en: ['Brief intake assessment', 'Targeted zone therapy', 'Greater ease of movement'],
     },
     options: [
-      { id: 'therapeutic-90', durationLabel: '90 min', priceUsd: 100 },
+      { id: 'personalized-wellness-90', durationLabel: '90 MIN', priceUsd: 100, priceCrc: '₡44.000' },
     ],
   },
   {
     id: 'deep-tissue',
     category: 'studio',
-    name: 'Deep Tissue',
+    name: {
+      es: 'EXPERIENCIA DE TEJIDO PROFUNDO',
+      en: 'DEEP TISSUE EXPERIENCE',
+    },
     subtitle: {
-      es: 'Masaje de tejido profundo y precisión',
-      en: 'Precision deep tissue massage',
+      es: 'Masaje firme e intensivo en estudio',
+      en: 'Firm and intensive deep bodywork',
     },
     description: {
-      es: 'Masaje de tejido profundo con técnica intensa y lenta sobre capas musculares profundas y fascia, ideal para deportistas o contracturas crónicas.',
-      en: 'Deep tissue massage applying slow, intentional pressure across deep muscle layers and fascia—ideal for athletes or chronic muscle tension.',
+      es: 'Un masaje firme e intensivo que trabaja las capas más profundas del tejido muscular para liberar tensiones persistentes, favorecer la función muscular y cultivar una mayor conciencia corporal.',
+      en: 'A firm and intensive massage that works into the deeper layers of muscle tissue to help release persistent tension, support muscle function, and encourage greater body awareness.',
     },
     highlights: {
-      es: ['Liberación miofascial profunda', 'Presión firme y consciente', 'Recuperación muscular'],
-      en: ['Deep myofascial release', 'Firm mindful pressure', 'Athletic recovery'],
+      es: ['Capas profundas del tejido muscular', 'Presión firme e intensiva', 'Mayor conciencia corporal'],
+      en: ['Deeper layers of muscle tissue', 'Firm and intensive pressure', 'Greater body awareness'],
     },
     options: [
-      { id: 'deep-tissue-90', durationLabel: '90 min', priceUsd: 115 },
+      { id: 'deep-tissue-90', durationLabel: '90 MIN', priceUsd: 115, priceCrc: '₡50.000' },
     ],
   },
   {
     id: 'gota-de-sal-signature',
     category: 'studio',
-    name: 'Gota de Sal Signature',
+    name: {
+      es: 'EXPERIENCIA INSIGNIA DE GOTA DE SAL',
+      en: 'GOTA DE SAL SIGNATURE EXPERIENCE',
+    },
     subtitle: {
-      es: 'Experiencia spa holístico de autor',
-      en: 'Signature holistic spa experience',
+      es: 'Relajación profunda, equilibrio y renovación',
+      en: 'Deep relaxation, balance, and renewal',
     },
     description: {
-      es: 'Dos horas de pura presencia en nuestro studio: fusión de masaje terapéutico, calor mineral, aromaterapia exclusiva y relajación holística.',
-      en: 'Two hours of pure presence at our studio: a holistic fusion of therapeutic massage, mineral warmth, bespoke aromatherapy, and deep relaxation.',
+      es: 'Una experiencia de bienestar distintiva que combina el tacto intuitivo, la conciencia corporal y técnicas corporales para promover la relajación profunda, el equilibrio y la renovación.',
+      en: 'A signature wellness experience that combines intuitive touch, body awareness, and bodywork techniques to promote deep relaxation, balance, and renewal.',
     },
     highlights: {
-      es: ['Ritual exclusivo de 120 min', 'Piedras cálidas y aromaterapia', 'Esencia • Presencia • Conexión'],
-      en: ['Exclusive 120 min ritual', 'Warm stones & aromatherapy', 'Essence • Presence • Connection'],
+      es: ['Experiencia distintiva de 120 min', 'Tacto intuitivo y conciencia corporal', 'Esencia • Presencia • Conexión'],
+      en: ['Signature 120 min experience', 'Intuitive touch & body awareness', 'Essence • Presence • Connection'],
     },
     options: [
-      { id: 'signature-120', durationLabel: '120 min', priceUsd: 130 },
+      { id: 'signature-120', durationLabel: '120 MIN', priceUsd: 125, priceCrc: '₡55.000' },
     ],
     featured: true,
   },
@@ -221,14 +244,14 @@ export const SPATIAL_SCENES: SpatialScene[] = [
     id: 'scene-inhome',
     category: 'in-home',
     eyebrow: {
-      es: '01 · Spa a Domicilio',
-      en: '01 · In-Home Spa',
+      es: '01 · Experiencia Spa a Domicilio',
+      en: '01 · In-Home Spa Experience',
     },
     title: {
       es: 'Masaje a Domicilio, Tu Santuario',
       en: 'In-Home Massage, Your Sanctuary',
     },
-    scriptTag: 'Marea Serena · Profunda · Océano',
+    scriptTag: 'Marea Serena · Marea Profunda · Océano Interior',
     description: {
       es: 'Transformamos tu espacio con camilla profesional, linos naturales, masaje relajante o descontracturante y bienestar sin salir de casa.',
       en: 'We transform your space with a spa table, natural linens, warm botanical oils, and relaxing massage therapy without leaving home.',
@@ -238,33 +261,33 @@ export const SPATIAL_SCENES: SpatialScene[] = [
       es: 'Experiencia spa a domicilio con camilla de masaje relajante, linos cálidos, aceite esencial botánico y sal marina',
       en: 'In-home spa experience setup with sunlit massage table, folded linens, botanical essential oil, and sea salt for muscle relaxation',
     },
-    priceBadge: '$85 – $130 · ₡38.000 – ₡60.000',
-    durationBadge: '60 – 120 min',
+    priceBadge: '$85 – $135 · ₡38.000 – ₡60.000',
+    durationBadge: '60 – 120 MIN',
     linkedServiceId: 'marea-serena',
   },
   {
     id: 'scene-studio',
     category: 'studio',
     eyebrow: {
-      es: '02 · Studio y Clínica',
-      en: '02 · Studio & Clinic',
+      es: '02 · Experiencias de Masaje en Estudio',
+      en: '02 · Studio Massage Experiences',
     },
     title: {
       es: 'Studio de Terapia y Calma',
       en: 'Massage Therapy Studio & Clinic',
     },
-    scriptTag: 'Anti-Stress · Therapeutic · Deep Tissue',
+    scriptTag: 'Anti-Stress · Personalized Wellness · Deep Tissue',
     description: {
       es: 'Un studio y clínica íntima diseñada en tonos arena y madera para terapia de tejido profundo, alivio de contracturas y relajación.',
       en: 'An intimate studio and wellness clinic in warm sand and wood tones crafted for deep tissue therapy, muscle tension relief, and relaxation.',
     },
     image: '/images/scene-studio.jpg',
     imageAlt: {
-      es: 'Studio y clínica holística de masaje terapéutico y tejido profundo con paredes de travertino, linterna de bronce y piedras volcánicas',
-      en: 'Minimalist holistic massage studio and therapy clinic with travertine walls, bronze lantern, and smooth basalt stones',
+      es: 'Studio y clínica holística de masaje de tejido profundo y relajación con paredes de travertino, linterna de bronce y piedras volcánicas',
+      en: 'Minimalist holistic massage studio and wellness clinic with travertine walls, bronze lantern, and smooth basalt stones',
     },
-    priceBadge: '$70 – $115',
-    durationBadge: '60 – 90 min',
+    priceBadge: '$70 – $125 · ₡30.000 – ₡55.000',
+    durationBadge: '60 – 120 MIN',
     linkedServiceId: 'anti-stress',
   },
   {
@@ -275,21 +298,21 @@ export const SPATIAL_SCENES: SpatialScene[] = [
       en: '03 · Signature Ritual',
     },
     title: {
-      es: 'Gota de Sal Signature Holístico',
-      en: 'Gota de Sal Holistic Signature',
+      es: 'Experiencia Insignia de Gota de Sal',
+      en: 'Gota de Sal Signature Experience',
     },
     scriptTag: 'Experiencia Insignia',
     description: {
-      es: '120 minutos de experiencia spa holístico: aceites botánicos tibios, sal marina y masaje terapéutico a tu medida.',
-      en: '120 minutes of holistic spa experience: warm botanical oils, sea-salt minerals, and bespoke therapeutic massage.',
+      es: 'Una experiencia de bienestar distintiva que combina el tacto intuitivo, la conciencia corporal y técnicas corporales para promover la relajación profunda, el equilibrio y la renovación.',
+      en: 'A signature wellness experience that combines intuitive touch, body awareness, and bodywork techniques to promote deep relaxation, balance, and renewal.',
     },
     image: '/images/scene-signature.jpg',
     imageAlt: {
-      es: 'Ritual de experiencia spa holístico con aceite botánico dorado, cristales de sal marina y hojas secas para masaje relajante',
-      en: 'Holistic spa experience still life with golden botanical massage oil, coarse sea salt crystals, and dried botanicals on travertine',
+      es: 'Experiencia insignia de Gota de Sal con aceite botánico dorado, cristales de sal marina y hojas secas para relajación profunda',
+      en: 'Gota de Sal Signature Experience still life with golden botanical massage oil, coarse sea salt crystals, and dried botanicals on travertine',
     },
-    priceBadge: '$130',
-    durationBadge: '120 min',
+    priceBadge: '$125 · ₡55.000',
+    durationBadge: '120 MIN',
     linkedServiceId: 'gota-de-sal-signature',
   },
   {
