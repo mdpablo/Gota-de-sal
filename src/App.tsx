@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import type { Language } from './data/spaData';
 import { detectLanguageFromPath, SEO_CONFIG, syncDocumentSeo } from './lib/seo';
 import { Navbar } from './components/Navbar';
@@ -95,6 +97,8 @@ export const App: React.FC = () => {
       </main>
 
       <Footer lang={lang} />
+      <Analytics />
+      <SpeedInsights route={SEO_CONFIG[lang].path} />
     </>
   );
 };
