@@ -30,9 +30,9 @@ export const SEO_CONFIG: Record<
     alternateLocale: 'en_US',
     title: 'Gota de Sal — Experiencia Spa | Masaje Terapéutico, Relajante y Studio Holístico',
     description:
-      'Gota de Sal — Experiencia Spa en Costa Rica. Terapia de masaje relajante, descontracturante, tejido profundo y bienestar holístico con terapeuta especializada en clínica, studio y a domicilio.',
+      'Gota de Sal — Experiencia Spa en Costa Rica. Terapia de masaje relajante, descontracturante, tejido profundo y bienestar holístico con terapeuta especializada en estudio y a domicilio.',
     keywords:
-      'Masaje, Terapia, Terapeuta, Relajante, Experiencia Spa, Contractura, Bienestar, Tejido Profundo, Descontracturante, Relajación, Holístico, Clínica, Studio',
+      'Masaje, Terapia, Terapeuta, Relajante, Experiencia Spa, Contractura, Bienestar, Tejido Profundo, Descontracturante, Relajación, Holístico, Studio',
     ogTitle: 'Gota de Sal — Experiencia Spa | Masaje Terapéutico, Relajante y Studio Holístico',
     ogDescription:
       'Terapia de masaje relajante, descontracturante, tejido profundo y bienestar holístico en Costa Rica. Sesiones en studio y spa a domicilio.',
@@ -41,7 +41,7 @@ export const SEO_CONFIG: Record<
     businessName: 'Gota de Sal — Experiencia Spa',
     alternateName: 'Gota de Sal Studio',
     businessDescription:
-      'Experiencia spa y clínica de terapia de masaje en Costa Rica. Masaje relajante, descontracturante para alivio de contractura, tejido profundo y bienestar holístico en studio o a domicilio.',
+      'Experiencia spa y estudio de terapia de masaje en Costa Rica. Masaje relajante, descontracturante para alivio de contractura, tejido profundo y bienestar holístico en estudio o a domicilio.',
     founderJobTitle: 'Terapeuta de Masaje Holístico y Bienestar',
     catalogName: 'Carta de Masajes y Experiencias Spa',
   },
@@ -52,18 +52,18 @@ export const SEO_CONFIG: Record<
     alternateLocale: 'es_CR',
     title: 'Gota de Sal — Spa Experience | Holistic, Relaxing & Deep Tissue Massage Studio',
     description:
-      'Gota de Sal — Holistic Spa Experience in Costa Rica. Relaxing massage therapy, deep tissue, muscle tension relief, and muscle relaxation with a dedicated therapist at our studio clinic or in-home.',
+      'Gota de Sal — Holistic Spa Experience in Costa Rica. Relaxing massage therapy, deep tissue, muscle tension relief, and muscle relaxation with a dedicated therapist at our studio or in-home.',
     keywords:
-      'Massage, Therapy, Therapist, Relaxing, Spa Experience, Muscle Tension, Well-being, Deep Tissue, Muscle Relaxation, Relaxation, Holistic, Clinic, Studio',
+      'Massage, Therapy, Therapist, Relaxing, Spa Experience, Muscle Tension, Well-being, Deep Tissue, Muscle Relaxation, Relaxation, Holistic, Studio',
     ogTitle: 'Gota de Sal — Spa Experience | Holistic, Relaxing & Deep Tissue Massage Studio',
     ogDescription:
       'Holistic massage therapy, deep tissue, and muscle relaxation in Costa Rica. Book an in-home or studio spa experience for lasting well-being.',
     ogSiteName: 'Gota de Sal — Spa Experience',
-    ogImageAlt: 'Gota de Sal holistic massage therapy studio and spa clinic sanctuary',
+    ogImageAlt: 'Gota de Sal holistic massage therapy studio and spa sanctuary',
     businessName: 'Gota de Sal — Spa Experience',
     alternateName: 'Gota de Sal Massage Therapy Studio',
     businessDescription:
-      'Holistic massage therapy studio and wellness clinic in Costa Rica offering relaxing massage, deep tissue bodywork, muscle tension relief, and in-home spa experiences for complete well-being.',
+      'Holistic massage therapy studio in Costa Rica offering relaxing massage, deep tissue bodywork, muscle tension relief, and in-home spa experiences for complete well-being.',
     founderJobTitle: 'Holistic Massage Therapist',
     catalogName: 'Massage Therapy & Spa Experience Menu',
   },

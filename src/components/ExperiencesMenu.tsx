@@ -85,8 +85,8 @@ export const ExperiencesMenu: React.FC<ExperiencesMenuProps> = ({ lang, onBookSe
           </h2>
           <p className="experiences__lead">
             {lang === 'es'
-              ? 'Elige entre la comodidad de nuestro Spa a Domicilio o la atmósfera íntima de nuestro Studio y clínica de terapia holística.'
-              : 'Choose between the serenity of our In-Home Spa or the intimate sanctuary of our holistic massage studio and clinic.'}
+              ? 'Elige entre la comodidad de nuestro Spa a Domicilio o la atmósfera íntima de nuestro estudio de terapia holística.'
+              : 'Choose between the serenity of our In-Home Spa or the intimate sanctuary of our holistic massage studio.'}
           </p>
           <BotanicalDivider />
 
@@ -156,7 +156,7 @@ export const ExperiencesMenu: React.FC<ExperiencesMenuProps> = ({ lang, onBookSe
             <div className="menu-group__head">
               <div>
                 <span className="menu-group__kicker">
-                  {lang === 'es' ? 'Sesiones en Clínica y Studio' : 'In-Studio Clinic Sessions'}
+                  {lang === 'es' ? 'Sesiones en Estudio' : 'In-Studio Sessions'}
                 </span>
                 <h3 className="menu-group__title">
                   {lang === 'es' ? 'EXPERIENCIAS DE MASAJE EN ESTUDIO' : 'STUDIO MASSAGE EXPERIENCES'}

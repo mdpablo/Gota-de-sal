@@ -87,8 +87,8 @@ export const SPA_SERVICES: SpaService[] = [
       en: 'Full-body relaxation in a flowing sequence that invites you to return to inner calm.',
     },
     highlights: {
-      es: ['Camilla y linos orgánicos incluidos', 'Aromaterapia botánica', 'Secuencia fluida y restauradora'],
-      en: ['Organic linens & table included', 'Botanical aromatherapy', 'Flowing restorative sequence'],
+      es: ['Camilla profesional incluida', 'Aromaterapia botánica', 'Secuencia fluida y restauradora'],
+      en: ['Professional spa table included', 'Botanical aromatherapy', 'Flowing restorative sequence'],
     },
     options: [
       { id: 'marea-serena-60', durationLabel: '60 MIN', priceUsd: 85, priceCrc: '₡38.000' },
@@ -253,13 +253,13 @@ export const SPATIAL_SCENES: SpatialScene[] = [
     },
     scriptTag: 'Marea Serena · Marea Profunda · Océano Interior',
     description: {
-      es: 'Transformamos tu espacio con camilla profesional, linos naturales, masaje relajante o descontracturante y bienestar sin salir de casa.',
-      en: 'We transform your space with a spa table, natural linens, warm botanical oils, and relaxing massage therapy without leaving home.',
+      es: 'Transformamos tu espacio con camilla profesional, aceites botánicos, masaje relajante o descontracturante y bienestar sin salir de casa.',
+      en: 'We transform your space with a spa table, warm botanical oils, and relaxing massage therapy without leaving home.',
     },
     image: '/images/scene-inhome.jpg',
     imageAlt: {
-      es: 'Experiencia spa a domicilio con camilla de masaje relajante, linos cálidos, aceite esencial botánico y sal marina',
-      en: 'In-home spa experience setup with sunlit massage table, folded linens, botanical essential oil, and sea salt for muscle relaxation',
+      es: 'Experiencia spa a domicilio con camilla de masaje relajante, toallas cálidas, aceite esencial botánico y sal marina',
+      en: 'In-home spa experience setup with sunlit massage table, folded towels, botanical essential oil, and sea salt for muscle relaxation',
     },
     priceBadge: '$85 – $135 · ₡38.000 – ₡60.000',
     durationBadge: '60 – 120 MIN',
@@ -274,17 +274,17 @@ export const SPATIAL_SCENES: SpatialScene[] = [
     },
     title: {
       es: 'Studio de Terapia y Calma',
-      en: 'Massage Therapy Studio & Clinic',
+      en: 'Massage Therapy Studio',
     },
     scriptTag: 'Anti-Stress · Personalized Wellness · Deep Tissue',
     description: {
-      es: 'Un studio y clínica íntima diseñada en tonos arena y madera para terapia de tejido profundo, alivio de contracturas y relajación.',
-      en: 'An intimate studio and wellness clinic in warm sand and wood tones crafted for deep tissue therapy, muscle tension relief, and relaxation.',
+      es: 'Un estudio íntimo diseñado en tonos arena y madera para terapia de tejido profundo, alivio de contracturas y relajación.',
+      en: 'An intimate wellness studio in warm sand and wood tones crafted for deep tissue therapy, muscle tension relief, and relaxation.',
     },
     image: '/images/scene-studio.jpg',
     imageAlt: {
-      es: 'Studio y clínica holística de masaje de tejido profundo y relajación con paredes de travertino, linterna de bronce y piedras volcánicas',
-      en: 'Minimalist holistic massage studio and wellness clinic with travertine walls, bronze lantern, and smooth basalt stones',
+      es: 'Estudio holístico de masaje de tejido profundo y relajación con paredes de travertino, linterna de bronce y piedras volcánicas',
+      en: 'Minimalist holistic massage studio with travertine walls, bronze lantern, and smooth basalt stones',
     },
     priceBadge: '$70 – $125 · ₡30.000 – ₡55.000',
     durationBadge: '60 – 120 MIN',

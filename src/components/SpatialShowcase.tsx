@@ -335,8 +335,8 @@ export const SpatialShowcase: React.FC<SpatialShowcaseProps> = ({ lang, onSelect
 
           <p className="hero__lead">
             {lang === 'es'
-              ? 'Terapia de masaje relajante, descontracturante y tejido profundo para tu bienestar holístico. Explora nuestra experiencia spa en studio, clínica o a domicilio.'
-              : 'Relaxing massage, deep tissue therapy, and muscle tension relief for holistic well-being. Explore our spa experience in your home or at our studio clinic.'}
+              ? 'Terapia de masaje relajante, descontracturante y tejido profundo para tu bienestar holístico. Explora nuestra experiencia spa en estudio o a domicilio.'
+              : 'Relaxing massage, deep tissue therapy, and muscle tension relief for holistic well-being. Explore our spa experience in your home or at our studio.'}
           </p>
 
           <div className="hero__actions">
